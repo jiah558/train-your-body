@@ -1,43 +1,23 @@
 {
   "version": 1,
-  "updatedAt": "2026-10-11T04:49:53.358Z",
+  "updatedAt": "2026-11-27T12:13:03+08:00",
   "breakfast": [
-    {
-      "id": "bf-jiaozi",
-      "name": "饺子",
-      "kcal": 520,
-      "protein": 22,
-      "note": "约一盘/一袋速冻煮熟",
-      "category": "早餐",
-      "source": "常用",
-      "meal": "breakfast"
-    },
     {
       "id": "bf-sanjin",
       "name": "三津汤包盲盒套餐",
       "kcal": 480,
       "protein": 20,
-      "note": "两包子+烧卖+豆浆",
-      "category": "早餐",
-      "source": "常用",
-      "meal": "breakfast"
-    },
-    {
-      "id": "bf-aircook",
-      "name": "空刻意面",
-      "kcal": 650,
-      "protein": 18,
-      "note": "整份意面（看包装略浮动）",
+      "note": "两个随机包子 + 一个烧麦 + 一小杯豆浆",
       "category": "早餐",
       "source": "常用",
       "meal": "breakfast"
     },
     {
       "id": "bf-zajiang",
-      "name": "楼下粉面馆·杂酱面",
+      "name": "楼下粉面馆·炸酱面",
       "kcal": 620,
       "protein": 24,
-      "note": "",
+      "note": "外出嗦一碗",
       "category": "早餐",
       "source": "常用",
       "meal": "breakfast"
@@ -47,7 +27,27 @@
       "name": "楼下粉面馆·辣椒炒肉粉",
       "kcal": 680,
       "protein": 28,
-      "note": "",
+      "note": "外出嗦一碗",
+      "category": "早餐",
+      "source": "常用",
+      "meal": "breakfast"
+    },
+    {
+      "id": "bf-aircook",
+      "name": "空刻黑椒牛柳意面+两个煎鸡蛋",
+      "kcal": 769,
+      "protein": 39,
+      "note": "整份（酱150g、面110g，按包装千焦换算）+两个煎鸡蛋；已含鸡蛋，不必再勾加餐鸡蛋。意面蛋白为估测",
+      "category": "早餐",
+      "source": "常用",
+      "meal": "breakfast"
+    },
+    {
+      "id": "bf-sams-cake",
+      "name": "山姆肉松咸风蛋糕×2+两个煎鸡蛋",
+      "kcal": 408,
+      "protein": 20,
+      "note": "按约40g/个、每100g 1400千焦 / 蛋白10.6g，两个加两个煎鸡蛋；已含鸡蛋，不必再勾加餐鸡蛋",
       "category": "早餐",
       "source": "常用",
       "meal": "breakfast"

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-11-27T12:13:03+08:00",
+  "updatedAt": "2026-11-27T12:21:23+08:00",
   "breakfast": [
     {
       "id": "bf-sanjin",
@@ -267,5 +267,67 @@
       "meal": "drink"
     }
   ],
-  "note": "热量/蛋白为估测，仅供打卡参考"
+  "note": "热量/蛋白为估测，仅供打卡参考",
+  "lunch": [
+    {
+      "id": "ln-steak-l",
+      "name": "自己煎·大牛排+两个煎鸡蛋",
+      "kcal": 588,
+      "protein": 58,
+      "note": "生重约220g（200–240），黑胡椒酱+欧芹，已含鸡蛋",
+      "category": "自己煎牛排",
+      "source": "常用",
+      "meal": "lunch"
+    },
+    {
+      "id": "ln-steak-s",
+      "name": "自己煎·小牛排+两个煎鸡蛋",
+      "kcal": 341,
+      "protein": 31,
+      "note": "生重约90g（80–100），黑胡椒酱+欧芹，已含鸡蛋",
+      "category": "自己煎牛排",
+      "source": "常用",
+      "meal": "lunch"
+    },
+    {
+      "id": "ln-yyx-beef",
+      "name": "杨裕兴·小炒牛肉盖码饭",
+      "kcal": 850,
+      "protein": 35,
+      "note": "含米饭；店家份量和用油会浮动，按中位估",
+      "category": "外卖",
+      "source": "常用",
+      "meal": "lunch"
+    },
+    {
+      "id": "ln-yyx-pork",
+      "name": "杨裕兴·大蒜辣椒炒卤肉盖码饭",
+      "kcal": 900,
+      "protein": 28,
+      "note": "含米饭；卤肉偏肥，按中位估",
+      "category": "外卖",
+      "source": "常用",
+      "meal": "lunch"
+    },
+    {
+      "id": "ln-duck",
+      "name": "半只茶油烤鸭+米饭",
+      "kcal": 1100,
+      "protein": 55,
+      "note": "含米饭；烤鸭带皮油脂差异大，按中位估",
+      "category": "外卖",
+      "source": "常用",
+      "meal": "lunch"
+    },
+    {
+      "id": "ln-jgb",
+      "name": "鸡公煲+两份配菜+米饭",
+      "kcal": 1250,
+      "protein": 48,
+      "note": "含米饭和两份配菜；配菜若是宽粉/土豆会偏高，按中位估",
+      "category": "外卖",
+      "source": "常用",
+      "meal": "lunch"
+    }
+  ]
 }

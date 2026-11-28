@@ -474,7 +474,8 @@
       sidePlankSec: 0
     },
     chartMode: 'weight',
-    lastPlan: null
+    lastPlan: null,
+    waterLinks: { date: '', tokens: [] }
   };
 
   const CHECK_SVG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6"/></svg>';
@@ -674,6 +675,76 @@
     el.classList.add('on');
     clearTimeout(toast._t);
     toast._t = setTimeout(() => el.classList.remove('on'), 2200);
+  }
+
+  /* ===== 喝水通知深链：?water=1&t=YYYYMMDDHHmm =====
+     通知里点「已喝一杯」会打开这个地址；每打开一次记一格。
+     t 是通知发送时（北京时间）的时间戳：
+       - 日期不是今天的通知直接忽略，避免隔天误记；
+       - 同一条通知重复点不会重复记。 */
+  function stripWaterQuery() {
+    try {
+      history.replaceState(null, '', location.pathname + location.hash);
+    } catch (e) { /* 旧浏览器/特殊环境忽略 */ }
+  }
+
+  function normalizeWaterLinks() {
+    const today = todayStr();
+    if (!state.waterLinks || typeof state.waterLinks !== 'object' ||
+        state.waterLinks.date !== today || !Array.isArray(state.waterLinks.tokens)) {
+      state.waterLinks = { date: today, tokens: [] };
+    }
+    return state.waterLinks;
+  }
+
+  function handleWaterDeepLink() {
+    let params;
+    try {
+      params = new URLSearchParams(location.search);
+    } catch (e) {
+      return;
+    }
+    if (params.get('water') !== '1') return;
+
+    const token = (params.get('t') || '').trim();
+    const today = todayStr();
+    const todayCompact = today.replace(/-/g, '');
+    const day = getDay();
+
+    if (token && token.length >= 8 && token.slice(0, 8) !== todayCompact) {
+      toast('这条提醒不是今天的，已忽略');
+      stripWaterQuery();
+      return;
+    }
+
+    const links = normalizeWaterLinks();
+    if (token && links.tokens.indexOf(token) >= 0) {
+      toast('这条提醒已经记过了');
+      stripWaterQuery();
+      return;
+    }
+
+    if ((day.waterTicks || 0) >= WATER_TICKS) {
+      if (token) {
+        links.tokens.push(token);
+        save();
+      }
+      toast('今天饮水已达标 ' + WATER_TICKS + '/' + WATER_TICKS);
+      stripWaterQuery();
+      return;
+    }
+
+    day.waterTicks = Math.min(WATER_TICKS, (day.waterTicks || 0) + 1);
+    if (token) {
+      links.tokens.push(token);
+      if (links.tokens.length > 12) links.tokens = links.tokens.slice(-12);
+    }
+    save();
+    renderHome();
+    toast('已记 1 杯 · ' + day.waterTicks + '/' + WATER_TICKS + '（约 ' +
+      Math.round((state.profile.waterMl || 2800) / WATER_TICKS) + ' ml）');
+    hapticLight();
+    stripWaterQuery();
   }
 
   function latestMetric() {
@@ -1791,6 +1862,7 @@
   getDay();
   currentPlan = suggestPlan();
   renderHome();
+  handleWaterDeepLink();
 
   loadMealCatalog().then(() => {
     renderHome();

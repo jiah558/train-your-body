@@ -1,0 +1,44 @@
+name: Water reminder
+
+# 喝水提醒：每天 4 次（北京时间 09:30 / 12:30 / 15:30 / 18:30）
+# GitHub 的 cron 用 UTC，这里已经换算好（北京时间 = UTC+8）。
+# 手机装 ntfy、订阅同一个 topic，并在仓库 Secrets 里加 NTFY_TOPIC 即可。
+# 详见 README「喝水提醒」一节。
+
+on:
+  schedule:
+    - cron: '30 1 * * *'   # 09:30 Asia/Shanghai
+    - cron: '30 4 * * *'   # 12:30 Asia/Shanghai
+    - cron: '30 7 * * *'   # 15:30 Asia/Shanghai
+    - cron: '30 10 * * *'  # 18:30 Asia/Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send ntfy notification
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NTFY_TOPIC}" ]; then
+            echo "::error::NTFY_TOPIC secret 未设置：仓库 Settings → Secrets and variables → Actions 里添加"
+            exit 1
+          fi
+
+          # 通知发出时的时间戳（北京时间），页面用它防止同一条通知重复计数
+          TS="$(TZ=Asia/Shanghai date +%Y%m%d%H%M)"
+          URL="https://jiah558.github.io/train-your-body/?water=1&t=${TS}"
+
+          curl -sS --fail --retry 3 --retry-delay 5 \
+            -X POST "https://ntfy.sh/${NTFY_TOPIC}" \
+            -H "Title: 喝水时间 · 体能小屋" \
+            -H "Tags: droplet" \
+            -H "Priority: default" \
+            -H "Click: ${URL}" \
+            -H "Actions: view, 已喝一杯, ${URL}, clear=true" \
+            -d "点「已喝一杯」自动记一格；今天目标 4 格。"
